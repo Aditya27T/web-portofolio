@@ -19,7 +19,7 @@ const config = {
 		}),
 
 		paths: {
-			base: process.argv.includes('--dev') ? '' : '/svelte-spotify'
+			base: process.argv.includes('dev') ? '' : '/web-portofolio'
 		},
 		appDir: 'app'
 	}
