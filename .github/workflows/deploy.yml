@@ -24,10 +24,6 @@ jobs:
           VITE_GITHUB_TOKEN: ${{ secrets.VITE_GITHUB_TOKEN }}
       - name: Mematikan filter Jekyll secara paksa
         run: touch ./build/.nojekyll
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: './build'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: './build'
