@@ -19,8 +19,9 @@ const config = {
 		}),
 
 		paths: {
-			base: process.env.NODE_ENV === 'production' ? '/web-portofolio' : ''
-		}
+			base: process.argv.includes('--dev') ? '' : '/svelte-spotify'
+		},
+		appDir: 'app'
 	}
 };
 export default config;
