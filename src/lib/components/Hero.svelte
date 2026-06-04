@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Hero Section - no reactive state needed for static data
+	let imageError = $state(false);
 </script>
 
 <section
@@ -132,20 +132,21 @@
 		>
 			<!-- TODO: Masukkan foto asli Anda ke folder static/images/profile.webp -->
 			<!-- Sementara menampilkan placeholder, jika file tidak ditemukan fallback ke inisial -->
-			<img
-				src="/images/profile.webp"
-				alt="Aditya Eka Rahmadani"
-				class="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
-				onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-			/>
-
-			<!-- Fallback jika gambar belum ditambahkan -->
-			<div
-				class="absolute inset-0 hidden items-center justify-center bg-gradient-to-br from-slate-700 to-slate-900"
-				style="display: none;"
-			>
-				<span class="text-6xl font-bold text-slate-500">AR</span>
-			</div>
+			{#if !imageError}
+				<img
+					src="/images/profile.webp"
+					alt="Aditya Eka Rahmadani"
+					class="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+					onerror={() => imageError = true}
+				/>
+			{:else}
+				<!-- Fallback jika gambar belum ditambahkan -->
+				<div
+					class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-700 to-slate-900"
+				>
+					<span class="text-6xl font-bold text-slate-500">AR</span>
+				</div>
+			{/if}
 		</div>
 
 		<!-- Floating tech badges -->
