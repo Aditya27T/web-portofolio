@@ -152,25 +152,24 @@
 		<div
 			class="absolute top-4 -right-4 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 shadow-lg backdrop-blur-sm"
 		>
-			<span class="font-mono text-xs text-blue-400">ESP32</span>
+			<span class="font-mono text-xs text-red-400">Raspberry Pi</span>
 		</div>
 		<div
 			class="absolute bottom-8 -left-4 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 shadow-lg backdrop-blur-sm"
 		>
-			<span class="font-mono text-xs text-emerald-400">YOLOv8</span>
+			<div
+				class="absolute top-10 -left-2 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 shadow-lg backdrop-blur-sm"
+			>
+				<span class="font-mono text-xs text-teal-400">Flutter</span>
+			</div>
 		</div>
-		<div
-			class="absolute top-10 -left-2 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 shadow-lg backdrop-blur-sm"
-		>
-			<span class="font-mono text-xs text-teal-400">Flutter</span>
-		</div>
-	</div>
 
-	<!-- Scroll indicator -->
-	<div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-		<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-		</svg>
+		<!-- Scroll indicator -->
+		<div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+			<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+			</svg>
+		</div>
 	</div>
 </section>
 

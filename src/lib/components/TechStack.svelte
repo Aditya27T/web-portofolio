@@ -48,8 +48,8 @@
 			icon: '🔌',
 			accent: 'teal',
 			skills: [
-				{ name: 'ESP32', level: 5, icon: '🟤', color: 'text-amber-400' },
-				{ name: 'Raspberry Pi 3', level: 4, icon: '🔴', color: 'text-red-300' },
+				{ name: 'Raspberry Pi', level: 5, icon: '🔴', color: 'text-red-400' },
+				{ name: 'ESP32', level: 3, icon: '🟤', color: 'text-amber-400' },
 				{ name: 'MQTT', level: 4, icon: '🟤', color: 'text-orange-400' },
 				{ name: 'Sensors & Actuators', level: 4, icon: '⚡', color: 'text-yellow-400' }
 			]

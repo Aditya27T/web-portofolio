@@ -33,9 +33,9 @@ export const projects: Project[] = [
 		category: 'Edge Computing & CV',
 		categoryColor: 'blue',
 		description:
-			'Sistem pemantauan lintasan bola dan skor otomatis. Terdiri dari 4 unit Raspberry Pi 3 yang terhubung secara multi-node, memproses aliran video menggunakan YOLOv8.',
+			'Sistem pemantauan lintasan bola dan skor otomatis. Terdiri dari 4 unit Raspberry Pi yang terhubung secara multi-node, memproses aliran video menggunakan YOLOv8.',
 		tags: ['Multi-node', 'Video Stream', 'Auto Scoring'],
-		hardware: ['4× Raspberry Pi 3'],
+		hardware: ['4× Raspberry Pi'],
 		model: ['YOLOv8'],
 		icon: '🏓',
 		accent: 'blue',
