@@ -11,18 +11,21 @@ export const load: PageLoad = async ({ fetch }) => {
 		headers['Authorization'] = `Bearer ${token}`;
 	}
 
-	const response = await fetch(
-		'https://api.github.com/users/aditya27t/repos?sort=updated&per_page=6',
-		{ headers }
-	);
+	try {
+		const response = await fetch(
+			'https://api.github.com/users/aditya27t/repos?sort=updated&per_page=6',
+			{ headers }
+		);
 
-	if (!response.ok) {
-		throw new Error('Failed to fetch repositories');
+		if (!response.ok) {
+			console.warn('Failed to fetch repositories:', response.statusText);
+			return { repos: [] };
+		}
+
+		const repos = await response.json();
+		return { repos };
+	} catch (error) {
+		console.error('Error fetching repositories:', error);
+		return { repos: [] };
 	}
-
-	const repos = await response.json();
-
-	return {
-		repos
-	};
 };

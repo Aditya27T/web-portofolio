@@ -1,91 +1,5 @@
 <script lang="ts">
-	type Project = {
-		id: number;
-		title: string;
-		category: string;
-		categoryColor: string;
-		description: string;
-		tags: string[];
-		hardware?: string[];
-		model?: string[];
-		icon: string;
-		accent: string;
-	};
-
-	const projects: Project[] = [
-		{
-			id: 1,
-			title: 'Smart Ndelik 5.0',
-			category: 'AI & Mobile IoT',
-			categoryColor: 'emerald',
-			description:
-				'Sistem deteksi biji kopi secara real-time. Menggunakan YOLOv5 untuk klasifikasi, protokol MQTT untuk transmisi data cepat, dan React Native untuk antarmuka pemantauan seluler.',
-			tags: ['Real-time Detection', 'MQTT', 'React Native'],
-			hardware: ['Raspberry Pi'],
-			model: ['YOLOv5'],
-			icon: '☕',
-			accent: 'emerald'
-		},
-		{
-			id: 2,
-			title: 'Smart Pingpong',
-			category: 'Edge Computing & CV',
-			categoryColor: 'blue',
-			description:
-				'Sistem pemantauan lintasan bola dan skor otomatis. Terdiri dari 4 unit Raspberry Pi 3 yang terhubung secara multi-node, memproses aliran video menggunakan YOLOv8.',
-			tags: ['Multi-node', 'Video Stream', 'Auto Scoring'],
-			hardware: ['4× Raspberry Pi 3'],
-			model: ['YOLOv8'],
-			icon: '🏓',
-			accent: 'blue'
-		},
-		{
-			id: 3,
-			title: 'Smart Lighting Telegram',
-			category: 'IoT & Automation',
-			categoryColor: 'teal',
-			description:
-				'Sistem pencahayaan cerdas menggunakan ESP32. Mendukung kontrol manual via bot Telegram dan mode otomatis merespons cahaya sekitar menggunakan komponen LDR mentah dengan resistor 1k Ohm.',
-			tags: ['ESP32', 'Telegram Bot', 'LDR Sensor'],
-			hardware: ['ESP32', 'LDR + 1kΩ'],
-			icon: '💡',
-			accent: 'teal'
-		},
-		{
-			id: 4,
-			title: 'Mulyo Basuki',
-			category: '2D Game Development',
-			categoryColor: 'purple',
-			description:
-				'"Mulai Yok Berantas Korupsi" — game pertarungan 2D yang dibangun menggunakan TurboWarp. Menampilkan mekanik tembak (left-click) dan desain karakter unik bertema anti-korupsi.',
-			tags: ['TurboWarp', '2D Fighter', 'Educational'],
-			icon: '🎮',
-			accent: 'purple'
-		},
-		{
-			id: 5,
-			title: 'Greenova Mobile',
-			category: 'IoT Dashboard',
-			categoryColor: 'green',
-			description:
-				'Aplikasi Android untuk memantau lingkungan budidaya maggot secara real-time menggunakan integrasi sensor perangkat keras dan basis data Firebase Firestore.',
-			tags: ['Android', 'Firebase Firestore', 'Real-time'],
-			hardware: ['Hardware Sensors'],
-			icon: '🌿',
-			accent: 'green'
-		},
-		{
-			id: 6,
-			title: '360 Virtual Tour School',
-			category: 'Web & Multimedia',
-			categoryColor: 'orange',
-			description:
-				'Platform tur virtual berbasis web interaktif menggunakan fotografi panorama 360 derajat. Memungkinkan navigasi imersif antar ruangan sekolah.',
-			tags: ['360° Photography', 'Interactive Web', 'Panorama'],
-			icon: '🌐',
-			accent: 'orange'
-		}
-	];
+	import { projects } from '$lib/data/projects';
 
 	const categoryBadgeMap: Record<string, string> = {
 		emerald: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
@@ -137,20 +51,41 @@
 	<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 		{#each projects as project (project.id)}
 			<article
-				class="group flex cursor-default flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-sm transition-all duration-300 hover:shadow-xl {accentGlowMap[
+				class="group flex cursor-default flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl {accentGlowMap[
 					project.accent
 				]}"
 			>
+				<!-- Image Placeholder Area -->
+				<div class="relative h-48 w-full overflow-hidden bg-slate-800/50">
+					{#if project.imageUrl}
+						<img
+							src={project.imageUrl}
+							alt={project.title}
+							class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+							loading="lazy"
+						/>
+					{:else}
+						<!-- Fallback placeholder jika belum ada gambar -->
+						<div class="absolute inset-0 flex items-center justify-center">
+							<span class="text-7xl opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-30">
+								{project.icon}
+							</span>
+						</div>
+					{/if}
+					<!-- Gradient overlay agar menyatu dengan bagian bawah -->
+					<div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+				</div>
+
 				<!-- Card header with icon -->
-				<div class="flex items-start gap-4 border-b border-slate-800/60 p-6">
+				<div class="relative flex items-start gap-4 border-b border-slate-800/60 p-6 pt-0">
 					<div
-						class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border text-2xl {iconBgMap[
+						class="-mt-6 relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border text-2xl shadow-lg backdrop-blur-md {iconBgMap[
 							project.accent
 						]}"
 					>
 						{project.icon}
 					</div>
-					<div class="min-w-0 flex-1">
+					<div class="min-w-0 flex-1 pt-4">
 						<h3
 							class="truncate text-lg font-bold text-slate-100 transition-colors duration-200 group-hover:text-white"
 						>
