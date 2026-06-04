@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	let imageError = $state(false);
 </script>
 
@@ -70,7 +71,7 @@
 		<!-- CTA Buttons -->
 		<div class="mt-4 flex flex-wrap justify-center gap-4 md:justify-start">
 			<a
-				href="/cv-aditya.pdf"
+				href="{base}/cv-aditya.pdf"
 				target="_blank"
 				rel="noopener noreferrer"
 				class="group relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-emerald-500 px-8 py-3.5 font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:scale-105 hover:bg-emerald-400"
@@ -134,7 +135,7 @@
 			<!-- Sementara menampilkan placeholder, jika file tidak ditemukan fallback ke inisial -->
 			{#if !imageError}
 				<img
-					src="/images/profile.webp"
+					src="{base}/images/profile.webp"
 					alt="Aditya Eka Rahmadani"
 					class="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
 					onerror={() => imageError = true}

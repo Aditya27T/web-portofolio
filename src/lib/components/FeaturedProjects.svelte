@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { projects } from '$lib/data/projects';
 
 	const categoryBadgeMap: Record<string, string> = {
@@ -59,7 +60,7 @@
 				<div class="relative h-48 w-full overflow-hidden bg-slate-800/50">
 					{#if project.imageUrl}
 						<img
-							src={project.imageUrl}
+							src="{base}{project.imageUrl}"
 							alt={project.title}
 							class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
 							loading="lazy"
