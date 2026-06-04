@@ -42,25 +42,19 @@
 			<h2 class="text-xl font-medium text-emerald-400 md:text-2xl">
 				Halo, saya Aditya Eka Rahmadani 👋
 			</h2>
-			<h1
-				class="text-5xl leading-tight font-extrabold tracking-tight text-slate-50 md:text-6xl lg:text-7xl"
-			>
-				Award-Winning
-				<br />
+			<h1 class="text-5xl font-extrabold leading-tight tracking-tight text-slate-50 md:text-6xl lg:text-7xl">
+				Software &amp;
 				<span
 					class="bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-400 bg-clip-text text-transparent"
 				>
-					Software &amp; IoT Dev
+					IoT Developer
 				</span>
 			</h1>
 		</div>
 
 		<!-- Sub-headline / About text -->
 		<p class="max-w-xl text-lg leading-relaxed text-slate-400 md:text-xl">
-			Mahasiswa Informatika berprestasi (IPK 3.7) dengan pengalaman sebagai <span
-				class="font-semibold text-slate-200">Backend Developer di Telkom</span
-			>
-			dan <span class="font-semibold text-slate-200">Peneliti AI/IoT di IPESG</span>.
+			Mahasiswa <span class="font-semibold text-slate-300">Pendidikan Teknik Informatika</span> yang senang mengeksplorasi teknologi baru, dengan pengalaman kolaborasi sebagai Backend Developer di Telkom dan riset AI/IoT di IPESG.
 		</p>
 
 		<p class="max-w-xl text-sm leading-relaxed text-slate-500">
