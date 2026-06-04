@@ -42,7 +42,9 @@
 			<h2 class="text-xl font-medium text-emerald-400 md:text-2xl">
 				Halo, saya Aditya Eka Rahmadani 👋
 			</h2>
-			<h1 class="text-5xl font-extrabold leading-tight tracking-tight text-slate-50 md:text-6xl lg:text-7xl">
+			<h1
+				class="text-5xl leading-tight font-extrabold tracking-tight text-slate-50 md:text-6xl lg:text-7xl"
+			>
 				Software &amp;
 				<span
 					class="bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-400 bg-clip-text text-transparent"
@@ -54,7 +56,9 @@
 
 		<!-- Sub-headline / About text -->
 		<p class="max-w-xl text-lg leading-relaxed text-slate-400 md:text-xl">
-			Mahasiswa <span class="font-semibold text-slate-300">Pendidikan Teknik Informatika</span> yang senang mengeksplorasi teknologi baru, dengan pengalaman kolaborasi sebagai Backend Developer di Telkom dan riset AI/IoT di IPESG.
+			Mahasiswa <span class="font-semibold text-slate-300">Pendidikan Teknik Informatika</span> yang senang
+			mengeksplorasi teknologi baru, dengan pengalaman kolaborasi sebagai Backend Developer di Telkom
+			dan riset AI/IoT di IPESG.
 		</p>
 
 		<p class="max-w-xl text-sm leading-relaxed text-slate-500">
@@ -132,7 +136,7 @@
 					src="{base}/images/Aditya-img.png"
 					alt="Aditya Eka Rahmadani"
 					class="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
-					onerror={() => imageError = true}
+					onerror={() => (imageError = true)}
 				/>
 			{:else}
 				<!-- Fallback jika gambar belum ditambahkan -->
