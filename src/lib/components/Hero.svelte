@@ -135,7 +135,7 @@
 			<!-- Sementara menampilkan placeholder, jika file tidak ditemukan fallback ke inisial -->
 			{#if !imageError}
 				<img
-					src="{base}/images/profile.webp"
+					src="{base}/images/Aditya-img.png"
 					alt="Aditya Eka Rahmadani"
 					class="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
 					onerror={() => imageError = true}
