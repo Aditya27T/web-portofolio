@@ -24,18 +24,19 @@
 	];
 
 	const colorMap: Record<string, string> = {
-		emerald: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/60',
+		emerald:
+			'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/60',
 		blue: 'border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:border-blue-500/60',
-		slate: 'border-slate-500/30 bg-slate-500/10 text-slate-300 hover:bg-slate-500/20 hover:border-slate-500/60'
+		slate:
+			'border-slate-500/30 bg-slate-500/10 text-slate-300 hover:bg-slate-500/20 hover:border-slate-500/60'
 	};
 </script>
 
-<section
-	id="contact"
-	class="relative mx-auto max-w-6xl px-6 py-24"
->
+<section id="contact" class="relative mx-auto max-w-6xl px-6 py-24">
 	<!-- Divider line -->
-	<div class="mb-24 h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
+	<div
+		class="mb-24 h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent"
+	></div>
 
 	<div class="mx-auto max-w-2xl text-center">
 		<!-- Section label -->
@@ -53,8 +54,7 @@
 		<!-- CTA text from PRD -->
 		<p class="mb-12 text-lg leading-relaxed text-slate-400">
 			Tertarik berkolaborasi dalam
-			<span class="font-semibold text-emerald-400">riset AI</span>,
-			pengembangan produk
+			<span class="font-semibold text-emerald-400">riset AI</span>, pengembangan produk
 			<span class="font-semibold text-blue-400">IoT</span>, atau pembuatan
 			<span class="font-semibold text-teal-400">aplikasi</span>?
 			<br />
@@ -74,7 +74,12 @@
 				>
 					<!-- Icon -->
 					{#if contact.icon === 'email'}
-						<svg class="h-5 w-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<svg
+							class="h-5 w-5 flex-shrink-0"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
 							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"

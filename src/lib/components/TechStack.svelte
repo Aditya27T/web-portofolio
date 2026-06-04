@@ -90,9 +90,7 @@
 <section id="skills" class="relative mx-auto max-w-6xl px-6 py-24">
 	<!-- Section header -->
 	<div class="mb-16 text-center">
-		<span
-			class="mb-4 inline-block font-mono text-sm font-medium text-emerald-400"
-		>
+		<span class="mb-4 inline-block font-mono text-sm font-medium text-emerald-400">
 			// tech_stack.json
 		</span>
 		<h2 class="text-4xl font-extrabold text-slate-50 md:text-5xl">

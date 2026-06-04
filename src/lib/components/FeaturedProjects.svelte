@@ -42,8 +42,8 @@
 			</span>
 		</h2>
 		<p class="mx-auto mt-4 max-w-xl text-slate-400">
-			Proyek-proyek unggulan yang menggabungkan perangkat keras, kecerdasan buatan, dan
-			pengembangan software.
+			Proyek-proyek unggulan yang menggabungkan perangkat keras, kecerdasan buatan, dan pengembangan
+			software.
 		</p>
 	</div>
 
@@ -67,7 +67,9 @@
 					{:else}
 						<!-- Fallback placeholder jika belum ada gambar -->
 						<div class="absolute inset-0 flex items-center justify-center">
-							<span class="text-7xl opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-30">
+							<span
+								class="text-7xl opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-30"
+							>
 								{project.icon}
 							</span>
 						</div>
@@ -79,7 +81,7 @@
 				<!-- Card header with icon -->
 				<div class="relative flex items-start gap-4 border-b border-slate-800/60 p-6 pt-0">
 					<div
-						class="-mt-6 relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border text-2xl shadow-lg backdrop-blur-md {iconBgMap[
+						class="relative z-10 -mt-6 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border text-2xl shadow-lg backdrop-blur-md {iconBgMap[
 							project.accent
 						]}"
 					>
@@ -118,9 +120,7 @@
 										class="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-xs text-amber-400"
 									>
 										<svg class="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
-											<path
-												d="M13 7H7v6h6V7z"
-											/>
+											<path d="M13 7H7v6h6V7z" />
 											<path
 												fill-rule="evenodd"
 												d="M7 2a1 1 0 012 0v1h2V2a1 1 0 112 0v1h2a2 2 0 012 2v2h1a1 1 0 110 2h-1v2h1a1 1 0 110 2h-1v2a2 2 0 01-2 2h-2v1a1 1 0 11-2 0v-1H9v1a1 1 0 11-2 0v-1H5a2 2 0 01-2-2v-2H2a1 1 0 110-2h1V9H2a1 1 0 010-2h1V5a2 2 0 012-2h2V2z"

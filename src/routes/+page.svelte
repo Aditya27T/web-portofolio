@@ -39,7 +39,9 @@
 	<!-- GitHub Repositories Section -->
 	<section id="github" class="mx-auto max-w-6xl px-6 py-16">
 		<!-- Divider -->
-		<div class="mb-16 h-px w-full bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
+		<div
+			class="mb-16 h-px w-full bg-gradient-to-r from-transparent via-slate-800 to-transparent"
+		></div>
 
 		<!-- Section header -->
 		<div class="mb-10 flex items-center gap-4">
@@ -94,7 +96,9 @@
 									/>
 								</svg>
 							</div>
-							<h3 class="flex-1 font-mono text-sm font-semibold text-blue-400 transition-colors group-hover:text-blue-300">
+							<h3
+								class="flex-1 font-mono text-sm font-semibold text-blue-400 transition-colors group-hover:text-blue-300"
+							>
 								{repo.name}
 							</h3>
 						</div>
@@ -135,9 +139,16 @@
 					</a>
 				{/each}
 			{:else}
-				<div class="col-span-1 md:col-span-2 lg:col-span-3 rounded-xl border border-slate-800 bg-slate-900/50 p-8 text-center text-slate-400">
+				<div
+					class="col-span-1 rounded-xl border border-slate-800 bg-slate-900/50 p-8 text-center text-slate-400 md:col-span-2 lg:col-span-3"
+				>
 					<p>Gagal memuat repositori GitHub saat ini.</p>
-					<a href="https://github.com/aditya27t" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-emerald-400 hover:text-emerald-300">
+					<a
+						href="https://github.com/aditya27t"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-4 inline-block text-emerald-400 hover:text-emerald-300"
+					>
 						Kunjungi profil GitHub saya secara langsung &rarr;
 					</a>
 				</div>
