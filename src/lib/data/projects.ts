@@ -23,7 +23,7 @@ export const projects: Project[] = [
 		tags: ['Real-time Detection', 'MQTT', 'React Native'],
 		hardware: ['Raspberry Pi'],
 		model: ['YOLOv5'],
-		icon: '☕',
+		icon: 'https://cdn.simpleicons.org/react',
 		accent: 'emerald',
 		imageUrl: '' // TODO: Isi dengan path gambar Anda
 	},
@@ -37,7 +37,7 @@ export const projects: Project[] = [
 		tags: ['Multi-node', 'Video Stream', 'Auto Scoring'],
 		hardware: ['4× Raspberry Pi'],
 		model: ['YOLOv8'],
-		icon: '🏓',
+		icon: 'https://cdn.simpleicons.org/raspberrypi',
 		accent: 'blue',
 		imageUrl: ''
 	},
@@ -50,7 +50,7 @@ export const projects: Project[] = [
 			'Sistem pencahayaan cerdas menggunakan ESP32. Mendukung kontrol manual via bot Telegram dan mode otomatis merespons cahaya sekitar menggunakan komponen LDR mentah dengan resistor 1k Ohm.',
 		tags: ['ESP32', 'Telegram Bot', 'LDR Sensor'],
 		hardware: ['ESP32', 'LDR + 1kΩ'],
-		icon: '💡',
+		icon: 'https://cdn.simpleicons.org/telegram',
 		accent: 'teal',
 		imageUrl: ''
 	},
@@ -62,7 +62,7 @@ export const projects: Project[] = [
 		description:
 			'"Mulai Yok Berantas Korupsi" — game pertarungan 2D yang dibangun menggunakan TurboWarp. Menampilkan mekanik tembak (left-click) dan desain karakter unik bertema anti-korupsi.',
 		tags: ['TurboWarp', '2D Fighter', 'Educational'],
-		icon: '🎮',
+		icon: 'https://cdn.simpleicons.org/scratch',
 		accent: 'purple',
 		imageUrl: ''
 	},
@@ -75,19 +75,19 @@ export const projects: Project[] = [
 			'Aplikasi Android untuk memantau lingkungan budidaya maggot secara real-time menggunakan integrasi sensor perangkat keras dan basis data Firebase Firestore.',
 		tags: ['Android', 'Firebase Firestore', 'Real-time'],
 		hardware: ['Hardware Sensors'],
-		icon: '🌿',
+		icon: 'https://cdn.simpleicons.org/android',
 		accent: 'green',
 		imageUrl: ''
 	},
 	{
 		id: 6,
-		title: '360 Virtual Tour School',
-		category: 'Web & Multimedia',
+		title: 'EazyPyz',
+		category: 'Educational Web App',
 		categoryColor: 'orange',
 		description:
-			'Platform tur virtual berbasis web interaktif menggunakan fotografi panorama 360 derajat. Memungkinkan navigasi imersif antar ruangan sekolah.',
-		tags: ['360° Photography', 'Interactive Web', 'Panorama'],
-		icon: '🌐',
+			'Sebuah media pembelajaran Python berbasis website dengan mengandalkan interaksi drag drop block code.',
+		tags: ['Laravel', 'Inertia.js', 'React', 'Python'],
+		icon: 'https://cdn.simpleicons.org/python',
 		accent: 'orange',
 		imageUrl: ''
 	}

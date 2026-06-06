@@ -68,11 +68,11 @@
 					{:else}
 						<!-- Fallback placeholder jika belum ada gambar -->
 						<div class="absolute inset-0 flex items-center justify-center">
-							<span
-								class="text-7xl opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-30"
-							>
-								{project.icon}
-							</span>
+							<img
+								src={project.icon}
+								alt="{project.title} icon fallback"
+								class="h-24 w-24 opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:opacity-30"
+							/>
 						</div>
 					{/if}
 					<!-- Gradient overlay agar menyatu dengan bagian bawah -->
@@ -86,7 +86,7 @@
 							project.accent
 						]}"
 					>
-						{project.icon}
+						<img src={project.icon} alt="{project.title} icon" class="h-6 w-6 object-contain" />
 					</div>
 					<div class="min-w-0 flex-1 pt-4">
 						<h3
