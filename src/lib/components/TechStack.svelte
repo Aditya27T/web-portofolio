@@ -16,52 +16,52 @@
 	const categories: Category[] = [
 		{
 			title: 'Backend & Web',
-			icon: '⚙️',
+			icon: 'https://cdn.simpleicons.org/nodedotjs',
 			accent: 'emerald',
 			skills: [
-				{ name: 'Laravel', level: 5, icon: '🔴', color: 'text-red-400' },
-				{ name: 'Express.js', level: 4, icon: '🟢', color: 'text-green-400' },
-				{ name: 'Node.js', level: 4, icon: '🟢', color: 'text-green-500' }
+				{ name: 'Laravel', level: 5, icon: 'https://cdn.simpleicons.org/laravel', color: 'text-red-400' },
+				{ name: 'Express.js', level: 4, icon: 'https://cdn.simpleicons.org/express', color: 'text-green-400' },
+				{ name: 'Node.js', level: 4, icon: 'https://cdn.simpleicons.org/nodedotjs', color: 'text-green-500' }
 			]
 		},
 		{
 			title: 'Mobile Development',
-			icon: '📱',
+			icon: 'https://cdn.simpleicons.org/android',
 			accent: 'blue',
 			skills: [
-				{ name: 'Flutter', level: 4, icon: '🔵', color: 'text-blue-400' },
-				{ name: 'React Native', level: 3, icon: '🔵', color: 'text-cyan-400' }
+				{ name: 'Flutter', level: 4, icon: 'https://cdn.simpleicons.org/flutter', color: 'text-blue-400' },
+				{ name: 'React Native', level: 3, icon: 'https://cdn.simpleicons.org/react', color: 'text-cyan-400' }
 			]
 		},
 		{
 			title: 'AI & Computer Vision',
-			icon: '🤖',
+			icon: 'https://cdn.simpleicons.org/opencv',
 			accent: 'purple',
 			skills: [
-				{ name: 'YOLOv5', level: 4, icon: '🟣', color: 'text-purple-400' },
-				{ name: 'YOLOv8', level: 4, icon: '🟣', color: 'text-violet-400' },
-				{ name: 'Object Tracking', level: 3, icon: '🟣', color: 'text-fuchsia-400' }
+				{ name: 'YOLOv5', level: 4, icon: 'https://cdn.simpleicons.org/python', color: 'text-purple-400' },
+				{ name: 'YOLOv8', level: 4, icon: 'https://cdn.simpleicons.org/python', color: 'text-violet-400' },
+				{ name: 'Object Tracking', level: 3, icon: 'https://cdn.simpleicons.org/python', color: 'text-fuchsia-400' }
 			]
 		},
 		{
 			title: 'IoT & Hardware',
-			icon: '🔌',
+			icon: 'https://cdn.simpleicons.org/arduino',
 			accent: 'teal',
 			skills: [
-				{ name: 'Raspberry Pi', level: 5, icon: '🔴', color: 'text-red-400' },
-				{ name: 'ESP32', level: 3, icon: '🟤', color: 'text-amber-400' },
-				{ name: 'MQTT', level: 4, icon: '🟤', color: 'text-orange-400' },
-				{ name: 'Sensors & Actuators', level: 4, icon: '⚡', color: 'text-yellow-400' }
+				{ name: 'Raspberry Pi', level: 5, icon: 'https://cdn.simpleicons.org/raspberrypi', color: 'text-red-400' },
+				{ name: 'ESP32', level: 3, icon: 'https://cdn.simpleicons.org/espressif', color: 'text-amber-400' },
+				{ name: 'MQTT', level: 4, icon: 'https://cdn.simpleicons.org/mqtt', color: 'text-orange-400' },
+				{ name: 'Sensors & Actuators', level: 4, icon: 'https://cdn.simpleicons.org/stmicroelectronics', color: 'text-yellow-400' }
 			]
 		},
 		{
 			title: 'OS & DevOps',
-			icon: '🐧',
+			icon: 'https://cdn.simpleicons.org/linux',
 			accent: 'slate',
 			skills: [
-				{ name: 'Linux (Ubuntu)', level: 4, icon: '🐧', color: 'text-orange-300' },
-				{ name: 'Git', level: 5, icon: '📦', color: 'text-slate-300' },
-				{ name: 'GitHub Actions', level: 3, icon: '⚙️', color: 'text-slate-400' }
+				{ name: 'Linux (Ubuntu)', level: 4, icon: 'https://cdn.simpleicons.org/ubuntu', color: 'text-orange-300' },
+				{ name: 'Git', level: 5, icon: 'https://cdn.simpleicons.org/git', color: 'text-slate-300' },
+				{ name: 'GitHub Actions', level: 3, icon: 'https://cdn.simpleicons.org/githubactions', color: 'text-slate-400' }
 			]
 		}
 	];
@@ -117,7 +117,7 @@
 							category.accent
 						]} text-lg"
 					>
-						{category.icon}
+						<img src={category.icon} alt="{category.title} icon" class="h-6 w-6 object-contain" />
 					</span>
 					<h3 class="font-semibold text-slate-200">{category.title}</h3>
 				</div>
@@ -127,7 +127,10 @@
 					{#each category.skills as skill}
 						<div>
 							<div class="mb-1.5 flex items-center justify-between">
-								<span class="font-mono text-sm {skill.color}">{skill.name}</span>
+								<span class="flex items-center gap-2 font-mono text-sm {skill.color}">
+									<img src={skill.icon} alt="{skill.name} icon" class="h-4 w-4 object-contain" />
+									{skill.name}
+								</span>
 								<div class="flex gap-0.5">
 									{#each Array(5) as _, i}
 										<div
