@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	let scrolled = $state(false);
 	let mobileMenuOpen = $state(false);
 
@@ -14,6 +15,20 @@
 	function closeMenu() {
 		mobileMenuOpen = false;
 	}
+
+	const navLinks = [
+		{ href: '/', label: 'Home', match: '/' },
+		{ href: '/projects', label: 'Projects', match: '/projects' },
+		{ href: '/github', label: 'GitHub', match: '/github' },
+		{ href: '/contact', label: 'Contact', match: '/contact' }
+	];
+
+	function isActive(href: string): boolean {
+		const currentPath = page.url.pathname.replace(/\/$/, '') || '/';
+		const basePath = base.replace(/\/$/, '') || '';
+		const normalized = currentPath.replace(basePath, '') || '/';
+		return normalized === href;
+	}
 </script>
 
 <svelte:window onscroll={handleScroll} />
@@ -25,7 +40,7 @@
 >
 	<div class="mx-auto flex max-w-6xl items-center justify-between px-6">
 		<a
-			href="{base}/#hero"
+			href="{base}/"
 			onclick={closeMenu}
 			class="font-mono text-2xl font-black text-slate-100 transition-colors hover:text-emerald-400"
 		>
@@ -34,26 +49,17 @@
 
 		<!-- Desktop Navigation -->
 		<div class="hidden items-center gap-8 md:flex">
-			<a
-				href="{base}/#skills"
-				class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400"
-				>Skills</a
-			>
-			<a
-				href="{base}/#projects"
-				class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400"
-				>Projects</a
-			>
-			<a
-				href="{base}/#github"
-				class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400"
-				>Repositories</a
-			>
-			<a
-				href="{base}/#contact"
-				class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400"
-				>Contact</a
-			>
+			{#each navLinks as link}
+				<a
+					href="{base}{link.href}"
+					onclick={closeMenu}
+					class="text-sm font-medium transition-colors {isActive(link.href)
+						? 'text-emerald-400'
+						: 'text-slate-300 hover:text-emerald-400'}"
+				>
+					{link.label}
+				</a>
+			{/each}
 
 			<a
 				href="{base}/cv-aditya.pdf"
@@ -97,26 +103,17 @@
 			class="absolute top-full left-0 w-full border-b border-slate-800 bg-slate-900/95 shadow-xl backdrop-blur-md md:hidden"
 		>
 			<div class="flex flex-col space-y-4 px-6 py-6">
-				<a
-					href="{base}/#skills"
-					onclick={closeMenu}
-					class="text-base font-medium text-slate-300 hover:text-emerald-400">Skills</a
-				>
-				<a
-					href="{base}/#projects"
-					onclick={closeMenu}
-					class="text-base font-medium text-slate-300 hover:text-emerald-400">Projects</a
-				>
-				<a
-					href="{base}/#github"
-					onclick={closeMenu}
-					class="text-base font-medium text-slate-300 hover:text-emerald-400">Repositories</a
-				>
-				<a
-					href="{base}/#contact"
-					onclick={closeMenu}
-					class="text-base font-medium text-slate-300 hover:text-emerald-400">Contact</a
-				>
+				{#each navLinks as link}
+					<a
+						href="{base}{link.href}"
+						onclick={closeMenu}
+						class="text-base font-medium transition-colors {isActive(link.href)
+							? 'text-emerald-400'
+							: 'text-slate-300 hover:text-emerald-400'}"
+					>
+						{link.label}
+					</a>
+				{/each}
 				<div class="h-px w-full bg-slate-800"></div>
 				<a
 					href="{base}/cv-aditya.pdf"

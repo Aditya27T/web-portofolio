@@ -36,12 +36,12 @@
 		<span class="mb-4 inline-block font-mono text-sm font-medium text-emerald-400">
 			// featured_projects[]
 		</span>
-		<h2 class="text-4xl font-extrabold text-slate-50 md:text-5xl">
+		<h1 class="text-4xl font-extrabold text-slate-50 md:text-5xl">
 			Featured
 			<span class="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
 				Projects
 			</span>
-		</h2>
+		</h1>
 		<p class="mx-auto mt-4 max-w-xl text-slate-400">
 			Proyek-proyek unggulan yang menggabungkan perangkat keras, kecerdasan buatan, dan pengembangan
 			software.

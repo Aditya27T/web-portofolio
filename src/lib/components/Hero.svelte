@@ -91,7 +91,7 @@
 				></div>
 			</a>
 			<a
-				href="#projects"
+				href="{base}/projects"
 				class="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-6 py-3.5 font-semibold text-slate-300 transition-all duration-300 hover:border-slate-400 hover:bg-slate-800/50 hover:text-white"
 			>
 				Eksplor Proyek

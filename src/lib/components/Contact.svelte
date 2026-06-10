@@ -33,23 +33,18 @@
 </script>
 
 <section id="contact" class="relative mx-auto max-w-6xl px-6 py-24">
-	<!-- Divider line -->
-	<div
-		class="mb-24 h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent"
-	></div>
-
 	<div class="mx-auto max-w-2xl text-center">
 		<!-- Section label -->
 		<span class="mb-4 inline-block font-mono text-sm font-medium text-emerald-400">
 			// contact.init()
 		</span>
 
-		<h2 class="mb-6 text-4xl font-extrabold text-slate-50 md:text-5xl">
+		<h1 class="mb-6 text-4xl font-extrabold text-slate-50 md:text-5xl">
 			Let's
 			<span class="bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
 				Collaborate
 			</span>
-		</h2>
+		</h1>
 
 		<!-- CTA text from PRD -->
 		<p class="mb-12 text-lg leading-relaxed text-slate-400">
@@ -129,7 +124,7 @@
 		<div class="h-px w-full bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
 		<p class="mt-6 font-mono text-xs text-slate-600">
 			Built with SvelteKit 5 &bull; Deployed on GitHub Pages &bull;
-			<span class="text-emerald-600">© 2025 Aditya Rahmadani</span>
+			<span class="text-emerald-600">&copy; 2025 Aditya Rahmadani</span>
 		</p>
 	</div>
 </section>

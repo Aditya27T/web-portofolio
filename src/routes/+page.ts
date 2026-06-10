@@ -12,20 +12,21 @@ export const load: PageLoad = async ({ fetch }) => {
 	}
 
 	try {
-		const response = await fetch(
-			'https://api.github.com/users/aditya27t/repos?sort=updated&per_page=6',
+		const readmeResponse = await fetch(
+			'https://api.github.com/repos/Aditya27T/Aditya27T/readme',
 			{ headers }
 		);
 
-		if (!response.ok) {
-			console.warn('Failed to fetch repositories:', response.statusText);
-			return { repos: [] };
+		if (!readmeResponse.ok) {
+			console.warn('Failed to fetch profile README:', readmeResponse.statusText);
+			return { profileReadme: null };
 		}
 
-		const repos = await response.json();
-		return { repos };
+		const readmeData = await readmeResponse.json();
+		const readmeContent = atob(readmeData.content.replace(/\n/g, ''));
+		return { profileReadme: readmeContent };
 	} catch (error) {
-		console.error('Error fetching repositories:', error);
-		return { repos: [] };
+		console.error('Error fetching profile README:', error);
+		return { profileReadme: null };
 	}
 };
