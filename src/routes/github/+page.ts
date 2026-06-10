@@ -13,7 +13,7 @@ export const load: PageLoad = async ({ fetch }) => {
 
 	try {
 		const response = await fetch(
-			'https://api.github.com/users/aditya27t/repos?sort=updated&per_page=6',
+			'https://api.github.com/users/aditya27t/repos?sort=updated&per_page=100',
 			{ headers }
 		);
 

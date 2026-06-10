@@ -4,7 +4,14 @@
 
 	let { data }: { data: PageData } = $props();
 
+	const ITEMS_PER_PAGE = 6;
+	let currentPage = $state(1);
 	let selectedReadme = $state<{ readme: string; repoName: string; repoUrl: string } | null>(null);
+
+	let totalPages = $derived(Math.ceil((data.repos?.length || 0) / ITEMS_PER_PAGE));
+	let paginatedRepos = $derived(
+		data.repos?.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE) || []
+	);
 
 	function openReadme(readme: string | null, repoName: string, repoUrl: string) {
 		if (readme) {
@@ -15,13 +22,18 @@
 	function closeReadme() {
 		selectedReadme = null;
 	}
+
+	function goToPage(page: number) {
+		currentPage = Math.max(1, Math.min(page, totalPages));
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
 </script>
 
 <svelte:head>
 	<title>GitHub Repositories — Aditya Rahmadani</title>
 	<meta
 		name="description"
-		content="Repositori GitHub terbaru Aditya Rahmadani — Software & IoT Developer."
+		content="Repositori GitHub Aditya Rahmadani — Software & IoT Developer."
 	/>
 </svelte:head>
 
@@ -39,6 +51,11 @@
 						Repositories
 					</span>
 				</h1>
+				{#if data.repos?.length}
+					<p class="mt-2 font-mono text-sm text-slate-500">
+						{data.repos.length} repositories found
+					</p>
+				{/if}
 			</div>
 			<div class="ml-auto flex-shrink-0">
 				<a
@@ -61,8 +78,8 @@
 		</div>
 
 		<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-			{#if data.repos && data.repos.length > 0}
-				{#each data.repos as repo}
+			{#if paginatedRepos.length > 0}
+				{#each paginatedRepos as repo}
 					<div
 						class="group flex flex-col rounded-xl border border-slate-800 bg-slate-900/50 p-5 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/40 hover:bg-slate-800/60 hover:shadow-lg hover:shadow-emerald-500/5"
 					>
@@ -171,6 +188,51 @@
 				</div>
 			{/if}
 		</div>
+
+		<!-- Pagination -->
+		{#if totalPages > 1}
+			<div class="mt-12 flex items-center justify-center gap-2">
+				<button
+					onclick={() => goToPage(currentPage - 1)}
+					disabled={currentPage === 1}
+					class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-400 transition-colors hover:border-slate-500 hover:text-slate-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-700 disabled:hover:text-slate-400"
+				>
+					<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+					</svg>
+					Prev
+				</button>
+
+				<div class="flex items-center gap-1">
+					{#each Array(totalPages) as _, i}
+						{@const page = i + 1}
+						<button
+							onclick={() => goToPage(page)}
+							class="inline-flex h-9 w-9 items-center justify-center rounded-lg border text-sm font-medium transition-colors {currentPage === page
+								? 'border-emerald-500 bg-emerald-500/20 text-emerald-400'
+								: 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'}"
+						>
+							{page}
+						</button>
+					{/each}
+				</div>
+
+				<button
+					onclick={() => goToPage(currentPage + 1)}
+					disabled={currentPage === totalPages}
+					class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-400 transition-colors hover:border-slate-500 hover:text-slate-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-700 disabled:hover:text-slate-400"
+				>
+					Next
+					<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+					</svg>
+				</button>
+			</div>
+
+			<p class="mt-3 text-center font-mono text-xs text-slate-600">
+				Page {currentPage} of {totalPages}
+			</p>
+		{/if}
 
 		<!-- README Modal -->
 		{#if selectedReadme}

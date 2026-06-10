@@ -93,12 +93,12 @@
 		<span class="mb-4 inline-block font-mono text-sm font-medium text-emerald-400">
 			// tech_stack.json
 		</span>
-		<h2 class="text-4xl font-extrabold text-slate-50 md:text-5xl">
+		<h1 class="text-4xl font-extrabold text-slate-50 md:text-5xl">
 			Tech Stack &amp;
 			<span class="bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
 				Skills Matrix
 			</span>
-		</h2>
+		</h1>
 		<p class="mx-auto mt-4 max-w-xl text-slate-400">
 			Keahlian yang dibangun melalui proyek nyata — dari mikrokontroler hingga cloud.
 		</p>

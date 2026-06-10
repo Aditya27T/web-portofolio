@@ -18,6 +18,7 @@
 
 	const navLinks = [
 		{ href: '/', label: 'Home', match: '/' },
+		{ href: '/skills', label: 'Skills', match: '/skills' },
 		{ href: '/projects', label: 'Projects', match: '/projects' },
 		{ href: '/github', label: 'GitHub', match: '/github' },
 		{ href: '/contact', label: 'Contact', match: '/contact' }
