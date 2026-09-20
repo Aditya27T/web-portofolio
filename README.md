@@ -1,42 +1,43 @@
-# sv
+# Web Portfolio
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Portofolio website pribadi yang dibangun menggunakan **SvelteKit**, **Tailwind CSS**, dan **Bun**.
 
-## Creating a project
+## 🚀 Memulai (Getting Started)
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+### 1. Install Dependensi
+Pastikan kamu telah menginstall [Bun](https://bun.sh). Jalankan perintah berikut untuk menginstall seluruh paket yang dibutuhkan:
 
 ```sh
-# recreate this project
-npx sv@0.15.3 create --template minimal --types ts --add prettier sveltekit-adapter="adapter:auto" tailwindcss="plugins:typography" --install npm web-portofolio
+bun install
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### 2. Menjalankan Server Development
+Untuk menjalankan server lokal dalam mode pengembangan:
 
 ```sh
-npm run dev
+bun dev
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+# atau langsung membuka otomatis di browser
+bun dev -- --open
 ```
 
-## Building
+Buka [http://localhost:5173](http://localhost:5173) pada browsermu.
 
-To create a production version of your app:
+---
 
-```sh
-npm run build
-```
+## 🛠️ Perintah Lainnya
 
-You can preview the production build with `npm run preview`.
+| Perintah | Deskripsi |
+| :--- | :--- |
+| `bun dev` | Menjalankan local development server |
+| `bun run build` | Membuat static build produksi di folder `build/` |
+| `bun run preview` | Menjalankan preview lokal dari hasil build produksi |
+| `bun run check` | Menjalankan type checking dan diagnosa Svelte |
+| `bun run format` | Memformat kode secara otomatis menggunakan Prettier |
+| `bun run lint` | Memeriksa format dan style kode |
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+---
+
+## 📦 Deployment
+
+Proyek ini telah dikonfigurasi dengan GitHub Actions ([`deploy.yml`](.github/workflows/deploy.yml)) untuk build dan deploy otomatis ke **GitHub Pages** setiap kali ada push ke branch `main`.
