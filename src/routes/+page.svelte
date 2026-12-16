@@ -1,28 +1,20 @@
 <script lang="ts">
-	import type { PageData } from './$types';
 	import Hero from '$lib/components/Hero.svelte';
+	import FeaturedProjects from '$lib/components/FeaturedProjects.svelte';
 	import AboutMe from '$lib/components/AboutMe.svelte';
-
-	let { data }: { data: PageData } = $props();
+	import ScrollSheet from '$lib/components/ScrollSheet.svelte';
 </script>
 
 <svelte:head>
-	<title>Aditya Rahmadani — Software & IoT Developer</title>
+	<title>Aditya Rahmadani | Software & IoT Developer</title>
 	<meta
 		name="description"
-		content="Portfolio Aditya Rahmadani — Software & IoT Developer, Backend Engineer, dan Computer Vision Engineer dari Universitas Negeri Malang."
+		content="Portofolio Aditya Rahmadani, software & IoT developer dari Universitas Negeri Malang. Backend, perangkat IoT, dan computer vision."
 	/>
 </svelte:head>
 
-<main class="min-h-screen overflow-x-hidden bg-slate-950 text-slate-50">
-	<!-- Hero Section -->
+<main>
 	<Hero />
-
-	<!-- Divider -->
-	<div class="mx-auto max-w-6xl px-6">
-		<div class="h-px w-full bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
-	</div>
-
-	<!-- About Me (from GitHub Profile README) -->
-	<AboutMe readme={data.profileReadme} />
+	<ScrollSheet><FeaturedProjects /></ScrollSheet>
+	<ScrollSheet><AboutMe /></ScrollSheet>
 </main>

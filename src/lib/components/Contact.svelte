@@ -1,130 +1,149 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
+	import { reveal } from '$lib/motion/reveal';
+
+	const email = 'aditya.eka.2305336@students.um.ac.id';
+
 	const contacts = [
-		{
-			label: 'Email',
-			value: 'aditya.eka.2305336@students.um.ac.id',
-			href: 'mailto:aditya.eka.2305336@students.um.ac.id',
-			icon: 'email',
-			color: 'emerald'
-		},
 		{
 			label: 'LinkedIn',
 			value: 'linkedin.com/in/aditya-eka-rahmadani',
-			href: 'https://linkedin.com/in/aditya-eka-rahmadani',
-			icon: 'linkedin',
-			color: 'blue'
+			href: 'https://linkedin.com/in/aditya-eka-rahmadani'
 		},
 		{
 			label: 'GitHub',
 			value: 'github.com/aditya27t',
-			href: 'https://github.com/aditya27t',
-			icon: 'github',
-			color: 'slate'
+			href: 'https://github.com/aditya27t'
+		},
+		{
+			label: 'Instagram',
+			value: 'instagram.com/rahmadan_2912',
+			href: 'https://instagram.com/rahmadan_2912'
 		}
 	];
 
-	const colorMap: Record<string, string> = {
-		emerald:
-			'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/60',
-		blue: 'border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:border-blue-500/60',
-		slate:
-			'border-slate-500/30 bg-slate-500/10 text-slate-300 hover:bg-slate-500/20 hover:border-slate-500/60'
-	};
+	let copied = $state(false);
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	onDestroy(() => clearTimeout(timer));
+
+	function fallbackCopy() {
+		const field = document.createElement('textarea');
+		field.value = email;
+		field.setAttribute('readonly', '');
+		field.style.position = 'fixed';
+		field.style.opacity = '0';
+		document.body.appendChild(field);
+		field.select();
+		try {
+			document.execCommand('copy');
+		} catch {
+			// Clipboard tidak tersedia; pengguna tetap bisa menyalin manual.
+		}
+		document.body.removeChild(field);
+	}
+
+	async function copyEmail() {
+		try {
+			if (!navigator.clipboard?.writeText) throw new Error('Clipboard API tidak tersedia');
+			await navigator.clipboard.writeText(email);
+		} catch {
+			fallbackCopy();
+		}
+		copied = true;
+		clearTimeout(timer);
+		timer = setTimeout(() => (copied = false), 2200);
+	}
 </script>
 
-<section id="contact" class="relative mx-auto max-w-6xl px-6 py-24">
-	<div class="mx-auto max-w-2xl text-center">
-		<!-- Section label -->
-		<span class="mb-4 inline-block font-mono text-sm font-medium text-emerald-400">
-			// contact.init()
-		</span>
+<section id="contact" class="wrap border-t border-line py-16 md:py-24">
+	<div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+		<div use:reveal>
+			<p class="kicker">Kontak</p>
+			<h1 class="h2 mt-4 max-w-[14ch]">Kirim email.</h1>
+			<p class="measure mt-5 text-[16px] leading-relaxed text-sub">
+				Terbuka untuk kolaborasi riset AI, pengembangan produk IoT, dan pekerjaan backend. Kirim
+				detail singkat proyek atau posisinya ke alamat di bawah.
+			</p>
 
-		<h1 class="mb-6 text-4xl font-extrabold text-slate-50 md:text-5xl">
-			Let's
-			<span class="bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
-				Collaborate
-			</span>
-		</h1>
-
-		<!-- CTA text from PRD -->
-		<p class="mb-12 text-lg leading-relaxed text-slate-400">
-			Tertarik berkolaborasi dalam
-			<span class="font-semibold text-emerald-400">riset AI</span>, pengembangan produk
-			<span class="font-semibold text-blue-400">IoT</span>, atau pembuatan
-			<span class="font-semibold text-teal-400">aplikasi</span>?
-			<br />
-			<span class="mt-2 block text-slate-500">Jangan ragu untuk menghubungi saya.</span>
-		</p>
-
-		<!-- Contact links -->
-		<div class="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-			{#each contacts as contact}
+			<div class="mt-10 border-t border-line pt-6">
+				<p class="text-[13px] text-sub">Email</p>
 				<a
-					href={contact.href}
-					target={contact.label !== 'Email' ? '_blank' : undefined}
-					rel="noopener noreferrer"
-					class="group flex w-full items-center gap-3 rounded-xl border px-5 py-3.5 transition-all duration-300 sm:w-auto {colorMap[
-						contact.color
-					]}"
+					href="mailto:{email}"
+					class="link mt-1 inline-flex min-h-11 items-center font-serif text-[clamp(1.35rem,2.6vw,2rem)] leading-tight break-all"
 				>
-					<!-- Icon -->
-					{#if contact.icon === 'email'}
-						<svg
-							class="h-5 w-5 flex-shrink-0"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="1.5"
-								d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-							/>
-						</svg>
-					{:else if contact.icon === 'linkedin'}
-						<svg class="h-5 w-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-							<path
-								d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-							/>
-						</svg>
-					{:else}
-						<svg class="h-5 w-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-							<path
-								d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-							/>
-						</svg>
-					{/if}
-
-					<div class="flex flex-col items-start">
-						<span class="text-xs font-medium opacity-70">{contact.label}</span>
-						<span class="font-mono text-sm font-semibold">{contact.value}</span>
-					</div>
-
-					<svg
-						class="ml-auto h-4 w-4 flex-shrink-0 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-70"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							stroke-width="2"
-							d="M17 8l4 4m0 0l-4 4m4-4H3"
-						/>
-					</svg>
+					{email}
 				</a>
-			{/each}
+				<div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+					<button
+						type="button"
+						class="copy-btn btn btn-ghost btn-sm"
+						class:copied
+						onclick={copyEmail}
+					>
+						{copied ? 'Tersalin' : 'Salin email'}
+					</button>
+					<span class="num" role="status" aria-live="polite">
+						{#if copied}Email disalin ke clipboard{/if}
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<div use:reveal={{ delay: 80 }}>
+			<p class="text-[13px] text-sub">Tautan lain</p>
+			<ul class="mt-2 border-t border-line">
+				{#each contacts as contact (contact.label)}
+					<li>
+						<a
+							href={contact.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="contact-link flex items-baseline justify-between gap-4 border-b border-line py-4"
+						>
+							<span class="contact-label inline-flex items-center gap-1.5 text-[15px] font-medium">
+								{contact.label}
+								<span class="contact-arrow text-[12px]" aria-hidden="true">↗</span>
+							</span>
+							<span class="text-right text-[13px] break-all text-sub">{contact.value}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</div>
-
-	<!-- Footer -->
-	<div class="mt-24 flex flex-col items-center gap-3">
-		<div class="h-px w-full bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
-		<p class="mt-6 font-mono text-xs text-slate-600">
-			Built with SvelteKit 5 &bull; Deployed on GitHub Pages &bull;
-			<span class="text-emerald-600">&copy; 2025 Aditya Rahmadani</span>
-		</p>
-	</div>
 </section>
+
+<style>
+	.copy-btn {
+		min-width: 126px;
+	}
+
+	.copy-btn.copied {
+		border-color: var(--color-accent);
+		color: var(--color-accent);
+	}
+
+	.contact-link,
+	.contact-label,
+	.contact-arrow {
+		transition:
+			color 0.2s var(--ease-soft),
+			padding-left 0.25s var(--ease-soft),
+			transform 0.25s var(--ease-soft);
+	}
+
+	.contact-link:hover .contact-label {
+		color: var(--color-accent-2);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.contact-link:hover {
+			padding-left: 6px;
+		}
+
+		.contact-link:hover .contact-arrow {
+			transform: translate(2px, -2px);
+		}
+	}
+</style>

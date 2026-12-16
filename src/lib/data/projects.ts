@@ -2,14 +2,11 @@ export type Project = {
 	id: number;
 	title: string;
 	category: string;
-	categoryColor: string;
+	field: 'AI & Vision' | 'IoT' | 'Mobile & Web' | 'Game';
 	description: string;
 	tags: string[];
 	hardware?: string[];
 	model?: string[];
-	icon: string;
-	accent: string;
-	imageUrl?: string; // Tempat menaruh link gambar, misal: '/images/smart-ndelik.webp'
 };
 
 export const projects: Project[] = [
@@ -17,78 +14,60 @@ export const projects: Project[] = [
 		id: 1,
 		title: 'Smart Ndelik 5.0',
 		category: 'AI & Mobile IoT',
-		categoryColor: 'emerald',
+		field: 'AI & Vision',
 		description:
-			'Sistem deteksi biji kopi secara real-time. Menggunakan YOLOv5 untuk klasifikasi, protokol MQTT untuk transmisi data cepat, dan React Native untuk antarmuka pemantauan seluler.',
+			'Deteksi biji kopi secara real-time dengan YOLOv5. Hasil deteksi dikirim lewat MQTT ke aplikasi pemantauan React Native.',
 		tags: ['Real-time Detection', 'MQTT', 'React Native'],
 		hardware: ['Raspberry Pi'],
-		model: ['YOLOv5'],
-		icon: 'https://cdn.simpleicons.org/react',
-		accent: 'emerald',
-		imageUrl: '' // TODO: Isi dengan path gambar Anda
+		model: ['YOLOv5']
 	},
 	{
 		id: 2,
 		title: 'Smart Pingpong',
 		category: 'Edge Computing & CV',
-		categoryColor: 'blue',
+		field: 'AI & Vision',
 		description:
-			'Sistem pemantauan lintasan bola dan skor otomatis. Terdiri dari 4 unit Raspberry Pi yang terhubung secara multi-node, memproses aliran video menggunakan YOLOv8.',
+			'Pemantauan lintasan bola dan skor otomatis di empat node Raspberry Pi. Aliran video diproses dengan YOLOv8.',
 		tags: ['Multi-node', 'Video Stream', 'Auto Scoring'],
 		hardware: ['4× Raspberry Pi'],
-		model: ['YOLOv8'],
-		icon: 'https://cdn.simpleicons.org/raspberrypi',
-		accent: 'blue',
-		imageUrl: ''
+		model: ['YOLOv8']
 	},
 	{
 		id: 3,
 		title: 'Smart Lighting Telegram',
 		category: 'IoT & Automation',
-		categoryColor: 'teal',
+		field: 'IoT',
 		description:
-			'Sistem pencahayaan cerdas menggunakan ESP32. Mendukung kontrol manual via bot Telegram dan mode otomatis merespons cahaya sekitar menggunakan komponen LDR mentah dengan resistor 1k Ohm.',
+			'Lampu cerdas berbasis ESP32. Bisa dikontrol manual lewat bot Telegram, atau otomatis mengikuti cahaya sekitar dari sensor LDR dan resistor 1k ohm.',
 		tags: ['ESP32', 'Telegram Bot', 'LDR Sensor'],
-		hardware: ['ESP32', 'LDR + 1kΩ'],
-		icon: 'https://cdn.simpleicons.org/telegram',
-		accent: 'teal',
-		imageUrl: ''
+		hardware: ['ESP32', 'LDR + 1kΩ']
 	},
 	{
 		id: 4,
 		title: 'Mulyo Basuki',
 		category: '2D Game Development',
-		categoryColor: 'purple',
+		field: 'Game',
 		description:
-			'"Mulai Yok Berantas Korupsi" — game pertarungan 2D yang dibangun menggunakan TurboWarp. Menampilkan mekanik tembak (left-click) dan desain karakter unik bertema anti-korupsi.',
-		tags: ['TurboWarp', '2D Fighter', 'Educational'],
-		icon: 'https://cdn.simpleicons.org/scratch',
-		accent: 'purple',
-		imageUrl: ''
+			'"Mulai Yok Berantas Korupsi", game tembak 2D bertema anti-korupsi yang dibuat dengan TurboWarp. Kontrol menembak memakai klik kiri mouse.',
+		tags: ['TurboWarp', '2D Fighter', 'Educational']
 	},
 	{
 		id: 5,
 		title: 'Greenova Mobile',
 		category: 'IoT Dashboard',
-		categoryColor: 'green',
+		field: 'IoT',
 		description:
-			'Aplikasi Android untuk memantau lingkungan budidaya maggot secara real-time menggunakan integrasi sensor perangkat keras dan basis data Firebase Firestore.',
+			'Aplikasi Android untuk memantau lingkungan budidaya maggot secara real-time. Data sensor dikirim ke Firebase Firestore.',
 		tags: ['Android', 'Firebase Firestore', 'Real-time'],
-		hardware: ['Hardware Sensors'],
-		icon: 'https://cdn.simpleicons.org/android',
-		accent: 'green',
-		imageUrl: ''
+		hardware: ['Hardware Sensors']
 	},
 	{
 		id: 6,
 		title: 'EazyPyz',
 		category: 'Educational Web App',
-		categoryColor: 'orange',
+		field: 'Mobile & Web',
 		description:
-			'Sebuah media pembelajaran Python berbasis website dengan mengandalkan interaksi drag drop block code.',
-		tags: ['Laravel', 'Inertia.js', 'React', 'Python'],
-		icon: 'https://cdn.simpleicons.org/python',
-		accent: 'orange',
-		imageUrl: ''
+			'Media pembelajaran Python berbasis web dengan blok kode yang disusun lewat drag-and-drop.',
+		tags: ['Laravel', 'Inertia.js', 'React', 'Python']
 	}
 ];
